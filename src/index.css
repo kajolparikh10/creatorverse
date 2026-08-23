@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #ff8fab;
+  --purple: #b98fce;
+  --purple-deep: #a074c4;
+  --yellow: #ffe0a3;
+  --cream: #ffe4d1;
+  --plum: #6b4a6b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--cream);
+  color: var(--plum);
+}
+
+h1, h2, button { font-family: 'Fredoka', sans-serif; }
+
+.hero {
+  height: 55vh;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255,255,255,0.55), transparent 45%),
+    linear-gradient(160deg, rgba(185,143,206,0.55) 0%, rgba(255,143,171,0.45) 45%, rgba(255,201,160,0.4) 75%, rgba(255,224,163,0.45) 100%),
+    url('https://images.unsplash.com/photo-1460627390041-532a28402358?fm=jpg&q=70&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 4px solid #fff;
+}
+
+.hero h1 {
+  font-size: 5rem;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(160,116,196,0.5);
+}
+
+.hero-buttons { margin-top: 2rem; display: flex; gap: 1.5rem; }
+
+button {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: #fff;
+  border: none;
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(160,116,196,0.25);
+  transition: transform 0.1s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+button.secondary { background: linear-gradient(135deg, #ffd88a, #ffb3c6); color: var(--plum); }
+button.delete { background: linear-gradient(135deg, #ff9aa2, #ff6f7d); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 2.5rem;
+}
+
+.card {
+  background-color: #f3e8ff;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 240px;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 6px 18px rgba(201,167,235,0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(255,143,171,0.5); }
+.card-content { padding: 1.5rem; width: 100%; }
+.card-content h2 { margin-bottom: 0.5rem; color: #fff; }
+.card-content p { color: #f5f0f5; margin-bottom: 1rem; font-size: 0.95rem; }
+.card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.card-actions button { padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+.empty { text-align: center; padding: 3rem; color: var(--plum); }
+
+.detail { max-width: 700px; margin: 3rem auto; padding: 2rem; text-align: center; }
+.detail img { width: 100%; max-height: 350px; object-fit: cover; border-radius: 18px; margin-bottom: 1.5rem; }
+.detail h1 { margin-bottom: 1rem; color: var(--purple-deep); }
+.detail a { color: var(--pink); word-break: break-all; }
+.detail p { margin: 1.5rem 0; line-height: 1.6; }
+.detail-actions { display: flex; gap: 1rem; justify-content: center; }
+
+.form-page {
+  max-width: 550px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(201,167,235,0.35);
+}
+
+.form-page h1 { margin-bottom: 1.5rem; text-align: center; color: var(--purple-deep); }
+.form-page label { display: block; margin: 1rem 0 0.4rem; font-weight: 600; }
+.form-page input, .form-page textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 2px solid #f0d9ec;
+  background-color: #fffafd;
+  color: var(--plum);
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+}
+.form-page textarea { min-height: 100px; resize: vertical; }
+.form-page input:focus, .form-page textarea:focus { outline: none; border-color: var(--purple); }
+.form-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
