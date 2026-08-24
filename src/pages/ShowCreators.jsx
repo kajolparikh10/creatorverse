@@ -8,7 +8,7 @@ const ShowCreators= ()=> {
 
   useEffect(()=> {
     const fetchCreators = async ()=> {
-      const { data, error } = await supabase.from('creators').select()
+    const { data, error } = await supabase.from('creators').select().order('id', { ascending: false })
       if (error) console.log(error)
       else setCreators(data)
     }
@@ -20,12 +20,14 @@ const ShowCreators= ()=> {
       <div className="hero">
         <h1>CREATORVERSE</h1>
         <div className="hero-buttons">
-          <Link to="/"><button>VIEW ALL CREATORS</button></Link>
+          <button onClick={() => document.getElementById('creators').scrollIntoView({ behavior: 'smooth' })}>VIEW ALL CREATORS</button>
           <Link to="/add"><button>ADD A CREATOR</button></Link>
         </div>
       </div>
-
-      <div className="card-grid">
+      <svg className="wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#ffe4d1" d="M0,64 C288,120 576,16 864,48 C1152,80 1296,112 1440,72 L1440,120 L0,120 Z" />
+      </svg>
+      <div className="card-grid" id="creators">
         {creators && creators.length > 0 ? (
           creators.map((c) => (
             <Card key={c.id} id={c.id} name={c.name} url={c.url}
